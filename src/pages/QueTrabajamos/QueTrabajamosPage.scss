@@ -1,0 +1,25 @@
+@use '../../styles/tokens' as *;
+
+.work-page { --page-accent: #{$sky}; }
+
+.work-page__areas {
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  background: url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_vertical.svg') center / cover no-repeat;
+}
+
+.work-page__areas-heading { margin-bottom: 2rem; }
+.work-page__areas-heading .eyebrow { margin-bottom: 1rem; }
+.work-page__areas-heading h2 { margin: 0; color: $navy; font-size: clamp(2.2rem, 4.5vw, 4rem); font-weight: 450; letter-spacing: -.06em; line-height: 1.04; }
+.work-page__areas-heading h2 span { color: rgba($navy, .65); }
+.work-page__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); }
+
+@media (max-width: 1000px) {
+  .work-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .work-page__areas { padding-top: 3.8rem; padding-bottom: 4rem; }
+  .work-page__grid { grid-template-columns: 1fr; gap: .75rem; }
+  .work-page__areas-heading h2 { font-size: clamp(2.25rem, 8.6vw, 3.4rem); }
+}

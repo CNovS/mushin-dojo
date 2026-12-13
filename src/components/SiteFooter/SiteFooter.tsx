@@ -1,7 +1,7 @@
 import type { MouseEventHandler } from 'react'
 import './SiteFooter.scss'
-import logoCrema from '../../../public/assets/logos/MUSHIN DOJO_Logo_Principal_Crema.svg'
-import simboloCrema from '../../../public/assets/logos/MUSHIN DOJO_Símbolo_2_Crema.svg'
+import logoAzul from '../../../public/assets/logos/MUSHIN DOJO_Logo_Principal_AzulOscuro.svg'
+import simboloAzul from '../../../public/assets/logos/MUSHIN DOJO_Símbolo_2_AzulOscuro.svg'
 
 interface SiteFooterProps {
   onNavigate: MouseEventHandler<HTMLAnchorElement>
@@ -12,13 +12,14 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
 
   return (
     <footer className="site-footer">
-      <a href="#/" className="site-footer__brand" onClick={onNavigate} aria-label="Mushin Dojo, inicio">
-        <img src={logoCrema} alt="Mushin Dojo" />
-      </a>
-      <span className="site-footer__note">Recupera tu centro.</span>
-      <div className="site-footer__legal">
-        <img src={simboloCrema} alt="" aria-hidden="true" />
-        <span>© {currentYear} Mushin Dojo<br />Todos los derechos reservados.</span>
+      <div className="site-footer__inner">
+        <a href="#/" className="site-footer__brand" onClick={onNavigate} aria-label="Mushin Dojo, inicio">
+          <img src={logoAzul} alt="Mushin Dojo" />
+        </a>
+        <div className="site-footer__legal">
+          <img src={simboloAzul} alt="" aria-hidden="true" />
+          <span>© {currentYear} Mushin Dojo</span>
+        </div>
       </div>
     </footer>
   )

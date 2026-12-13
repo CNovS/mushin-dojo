@@ -10,6 +10,8 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
+  --header-height: 76px;
+  --frame-width: min(90%, 1440px);
   --page-gutter: clamp(1.25rem, 6.2vw, 6rem);
 }
 
@@ -26,6 +28,10 @@ button { color: inherit; }
 
 @media (min-width: 1500px) {
   .page-wrap { padding-right: max(var(--page-gutter), calc((100vw - 1320px) / 2)); padding-left: max(var(--page-gutter), calc((100vw - 1320px) / 2)); }
+}
+
+@media (max-width: 760px) {
+  :root { --header-height: 64px; --frame-width: calc(100% - 1.5rem); --page-gutter: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

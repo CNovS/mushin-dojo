@@ -1,0 +1,43 @@
+@use '../../styles/tokens' as *;
+
+.sobre-mi-page {
+  &__intro { padding-top: clamp(4.5rem, 9vw, 8rem); padding-bottom: clamp(4rem, 8vw, 7rem); background: url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_Horizontal.svg') center / cover no-repeat; }
+  &__intro .eyebrow { margin-bottom: 2rem; }
+  &__intro h1 { max-width: 1150px; margin: 0; color: $navy; font-size: clamp(3.2rem, 7.5vw, 7rem); font-weight: 450; letter-spacing: -.075em; line-height: .96; }
+  &__intro h1 span { color: $sand; }
+  &__intro > p { max-width: 590px; margin: 1.8rem 0 0; color: rgba($navy, .76); font-size: 1rem; line-height: 1.8; }
+  &__profile { display: grid; grid-template-columns: .42fr 1fr; gap: 3rem; padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+  &__profile-label { display: flex; gap: 1rem; padding-top: .65rem; color: $muted; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+  &__profile-label span:first-child { color: $sand; }
+  &__profile-content { display: grid; grid-template-columns: minmax(200px, .7fr) 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  &__profile-image { margin: 0; }
+  &__profile-image img { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 2rem; background: url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_Horizontal.svg') center / cover no-repeat; object-fit: contain; }
+  &__profile-image figcaption { padding-top: .7rem; color: $muted; font-size: .7rem; }
+  &__profile-copy { max-width: 720px; }
+  &__profile-copy h2 { margin: 0 0 1.2rem; color: $navy; font-size: clamp(2.7rem, 5vw, 4.6rem); font-weight: 450; letter-spacing: -.06em; }
+  &__profile-copy p { max-width: 650px; margin-bottom: 1.7rem; color: rgba($navy, .76); font-size: 1rem; line-height: 1.8; }
+  &__notes { padding-top: clamp(4.5rem, 8vw, 7rem); padding-bottom: clamp(4.5rem, 8vw, 7rem); background: url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_vertical.svg') center / cover no-repeat; }
+  &__notes-heading { margin-bottom: 2rem; }
+  &__notes-heading .eyebrow { margin-bottom: 1rem; }
+  &__notes-heading h2 { margin: 0; color: $navy; font-size: clamp(2.3rem, 4.7vw, 4.2rem); font-weight: 450; letter-spacing: -.06em; line-height: 1.02; }
+  &__notes-heading h2 span { color: rgba($navy, .62); }
+  &__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); }
+}
+
+@media (max-width: 1000px) {
+  .sobre-mi-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .sobre-mi-page {
+    &__intro { padding-top: 3.8rem; padding-bottom: 4rem; }
+    &__intro h1 { font-size: clamp(3rem, 11vw, 4.8rem); }
+    &__intro > p { margin-top: 1.4rem; font-size: .95rem; }
+    &__profile { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 3.8rem; padding-bottom: 4rem; }
+    &__profile-label { padding-top: 0; }
+    &__profile-content { grid-template-columns: 1fr; gap: 1.8rem; }
+    &__profile-image { width: min(100%, 380px); }
+    &__grid { grid-template-columns: 1fr; gap: .75rem; }
+    &__notes { padding-top: 3.8rem; padding-bottom: 4rem; }
+  }
+}

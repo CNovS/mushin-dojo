@@ -1,4 +1,12 @@
-export const PAGE_PATHS = ['/', '/quienes-somos', '/por-que-mushin', '/contacto'] as const
+export const PAGE_PATHS = [
+  '/',
+  '/sobre-nosotros',
+  '/quienes-somos',
+  '/que-trabajamos',
+  '/por-que-mushin',
+  '/sobre-mi',
+  '/contacto',
+] as const
 
 export type PagePath = (typeof PAGE_PATHS)[number]
 
@@ -9,8 +17,9 @@ export interface PageLink {
 
 export const PAGE_LINKS: readonly PageLink[] = [
   { path: '/', label: 'Inicio' },
-  { path: '/quienes-somos', label: 'Quiénes somos' },
-  { path: '/por-que-mushin', label: 'Por qué Mushin' },
+  { path: '/sobre-nosotros', label: 'Sobre nosotros' },
+  { path: '/que-trabajamos', label: 'Qué trabajamos' },
+  { path: '/sobre-mi', label: 'Sobre mí' },
   { path: '/contacto', label: 'Contacto' },
 ]
 
@@ -20,5 +29,12 @@ export function isPagePath(path: string): path is PagePath {
 
 export function getCurrentPagePath(): PagePath {
   const hashPath = window.location.hash.slice(1)
-  return hashPath && isPagePath(hashPath) ? hashPath : '/'
+  if (!hashPath || !isPagePath(hashPath)) return '/'
+  return normalizePagePath(hashPath)
+}
+
+export function normalizePagePath(path: PagePath): PagePath {
+  if (path === '/quienes-somos') return '/sobre-nosotros'
+  if (path === '/por-que-mushin') return '/que-trabajamos'
+  return path
 }

@@ -11,6 +11,20 @@
   &__label { color: $muted; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
   &__value { color: $navy; font-size: 1rem; }
   &__sphere { position: absolute; right: var(--page-gutter); bottom: 3.5rem; width: clamp(145px, 24vw, 270px); height: auto; opacity: .86; }
+  &__form-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem, 8vw, 8rem); padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); background: url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_Horizontal.svg') center / cover no-repeat; }
+  &__form-heading h2 { margin: 0 0 1rem; color: $navy; font-size: clamp(2.3rem, 4vw, 3.8rem); font-weight: 450; letter-spacing: -.06em; line-height: 1.03; }
+  &__form-heading > p { max-width: 340px; color: rgba($navy, .72); font-size: .9rem; line-height: 1.7; }
+  &__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  &__field { display: flex; flex-direction: column; gap: .55rem; color: $navy; font-size: .78rem; }
+  &__field--full { grid-column: 1 / -1; }
+  &__field input, &__field textarea { width: 100%; border: 1px solid rgba($navy, .2); border-radius: 3px; padding: .85rem .9rem; background: rgba($cream, .76); color: $navy; font: inherit; font-size: .9rem; }
+  &__field textarea { min-height: 140px; resize: vertical; }
+  &__field input::placeholder, &__field textarea::placeholder { color: rgba($navy, .48); }
+  &__field input:focus-visible, &__field textarea:focus-visible { outline: 2px solid $navy; outline-offset: 2px; }
+  &__submit-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.25rem; }
+  &__submit-row button { display: inline-flex; min-height: 48px; align-items: center; gap: 1rem; border: 0; border-radius: 999px; padding: 0 1.25rem; background: $navy; color: $cream; font: inherit; font-size: .82rem; cursor: pointer; }
+  &__submit-row button:hover { background: $ink; }
+  &__form-status { max-width: 300px; margin: 0; color: rgba($navy, .65); font-size: .7rem; line-height: 1.5; }
   &__note { padding-top: 3.5rem; padding-bottom: 3.5rem; background: $navy; color: $cream; }
   &__note-inner { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
   &__note-inner p { margin: 0; font-size: clamp(1.8rem, 3.6vw, 3.4rem); letter-spacing: -.04em; line-height: 1.1; }
@@ -25,6 +39,10 @@
     &__intro { max-width: 410px; margin: 1.5rem 0 2rem; font-size: .96rem; }
     &__details { flex-direction: column; gap: 1.4rem; }
     &__sphere { right: var(--page-gutter); bottom: 1.2rem; width: clamp(135px, 42vw, 200px); }
+    &__form-section { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 3.8rem; padding-bottom: 4rem; }
+    &__form { grid-template-columns: 1fr; }
+    &__field--full, &__submit-row { grid-column: auto; }
+    &__submit-row { align-items: flex-start; flex-direction: column; }
     &__note { padding-top: 2.6rem; padding-bottom: 2.6rem; }
     &__note-inner { align-items: start; flex-direction: column; gap: 1.5rem; }
     &__note-inner p { font-size: 2rem; }

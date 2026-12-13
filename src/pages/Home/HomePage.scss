@@ -4,27 +4,28 @@
   &__hero {
     position: relative;
     display: grid;
-    height: 100svh;
-    min-height: 560px;
-    padding: 76px var(--page-gutter) 1.25rem;
+    height: calc(100svh - var(--header-height));
+    min-height: min(560px, calc(100svh - var(--header-height)));
+    padding: clamp(1.25rem, 3vh, 2.5rem) var(--page-gutter) 1.25rem;
     background: $cream url('/assets/fondos/MUSHIN%20DOJO_Degradado_1_Horizontal.svg') center / cover no-repeat;
   }
   &__carousel { position: relative; display: grid; width: min(100%, 1200px); min-height: 0; grid-template-rows: minmax(0, 1fr) 4rem; margin: 0 auto; }
   &__slide { position: relative; display: grid; min-height: 0; place-items: center; overflow: hidden; }
-  &__slide-image { position: absolute; width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: contain; }
-  &__slide-copy { position: relative; z-index: 1; width: min(390px, 76vw); margin-top: -1rem; text-align: center; }
-  &__slide-copy h1 { margin: 0 0 .9rem; color: $ink; font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 500; letter-spacing: -.075em; line-height: .94; }
-  &__slide-copy p { margin: 0 auto 1.3rem; color: rgba($ink, .74); font-size: clamp(.85rem, 1.3vw, 1rem); }
-  &__slide-copy .text-link { display: inline-flex; border: 1px solid rgba($ink, .35); border-radius: 999px; padding: .55rem 1rem; font-size: .75rem; }
-  &__carousel-controls { position: absolute; right: 0; bottom: 3.25rem; left: 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
-  &__arrow { display: grid; width: clamp(34px, 3.2vw, 48px); height: clamp(34px, 3.2vw, 48px); place-items: center; border: 1px solid $ink; border-radius: 50%; background: rgba(214, 238, 250, 0); color: $ink; font-size: 1.1rem; cursor: pointer; pointer-events: auto; transition: background-color .2s, color .2s; }
-  &__arrow:hover { background: transparent; color: $ink; }
+  &__slide-image { position: absolute; width: min(44vw, 590px); max-height: 78%; aspect-ratio: 1; object-fit: contain; }
+  &__slide-copy { position: relative; z-index: 1; width: min(360px, 76vw); margin-top: -1rem; text-align: center; }
+  &__slide-copy h1 { margin: 0 0 .9rem; color: $ink; font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight: 500; letter-spacing: -.075em; line-height: .94; }
+  &__slide-copy p { max-width: 290px; margin: 0 auto 1.3rem; color: rgba($ink, .78); font-size: clamp(.85rem, 1.15vw, .98rem); line-height: 1.5; }
+  &__slide-copy .text-link { display: inline-flex; border: 1px solid rgba($ink, .58); border-radius: 999px; padding: .58rem 1.1rem; color: $ink; font-size: .76rem; transition: background-color .2s, color .2s; }
+  &__slide-copy .text-link:hover { background: $ink; color: $cream; }
+  &__carousel-controls { position: absolute; right: 5%; bottom: 1.8rem; left: 5%; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+  &__arrow { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba($ink, .52); border-radius: 50%; background: transparent; color: $ink; font-size: 1rem; cursor: pointer; pointer-events: auto; transition: background-color .2s, color .2s; }
+  &__arrow:hover { background: $ink; color: $cream; }
   &__dots { display: none; }
-  &__carousel-pagination { position: absolute; right: 0; bottom: 3.25rem; left: 0; display: flex; justify-content: center; gap: clamp(.55rem, 1.3vw, 1rem); }
-  &__carousel-pagination button { width: clamp(12px, 1.2vw, 20px); aspect-ratio: 1; border: 1px solid $ink; border-radius: 50%; padding: 0; background: transparent; cursor: pointer; }
+  &__carousel-pagination { position: absolute; right: 0; bottom: 3.15rem; left: 0; display: flex; justify-content: center; gap: .55rem; }
+  &__carousel-pagination button { width: 9px; height: 9px; border: 1px solid rgba($ink, .65); border-radius: 50%; padding: 0; background: transparent; cursor: pointer; }
   &__carousel-pagination button[aria-current='true'] { background: $ink; }
-  &__hero-footer { position: absolute; right: 0; bottom: 1.25rem; left: 0; width: 90%; margin: 0 auto; }
-  &__hero-footer-line { height: 1px; background: $ink; }
+  &__hero-footer { position: absolute; right: 0; bottom: 1.25rem; left: 0; width: var(--frame-width); margin: 0 auto; }
+  &__hero-footer-line { height: 1px; background: rgba($ink, .42); }
   &__hero-footer-meta { display: flex; justify-content: space-between; padding-top: .65rem; color: rgba($ink, .72); font-size: .67rem; letter-spacing: .04em; }
   &__intro { padding-top: clamp(5rem, 10vw, 9rem); padding-bottom: clamp(5rem, 10vw, 9rem); }
   &__intro > .eyebrow { margin-bottom: 2.5rem; }
@@ -43,16 +44,18 @@
 
 @media (max-width: 760px) {
   .home-page {
-    &__hero { height: 100svh; min-height: 520px; padding: 68px 1.1rem 4.2rem; }
-    &__slide-image { width: 120%; max-height: 120%; }
-    &__slide-copy { width: min(300px, 78vw); margin-top: 0; }
-    &__slide-copy h1 { font-size: clamp(2.7rem, 11vw, 4.1rem); }
-    &__slide-copy p { max-width: 240px; }
-    &__carousel { grid-template-rows: minmax(0, 1fr) 4rem; }
-    &__carousel-controls { bottom: 0.5rem; }
-    &__carousel-pagination { bottom: 0.5rem; }
-    &__hero-footer { bottom: .85rem; width: 90%; }
-    &__hero-footer-meta { font-size: .58rem; }
+    &__hero { height: calc(100svh - var(--header-height)); min-height: min(520px, calc(100svh - var(--header-height))); padding: 1rem 1.1rem 1rem; }
+    &__carousel { grid-template-rows: minmax(0, 1fr) 3.5rem; }
+    &__slide-image { width: min(82vw, 420px); max-height: 75%; }
+    &__slide-copy { width: min(290px, 78vw); margin-top: 0; }
+    &__slide-copy h1 { margin-bottom: .65rem; font-size: clamp(2.35rem, 10.5vw, 3.8rem); }
+    &__slide-copy p { max-width: 240px; margin-bottom: 1rem; font-size: .82rem; }
+    &__slide-copy .text-link { padding: .5rem .85rem; font-size: .7rem; }
+    &__carousel-controls { display: none; }
+    &__carousel-pagination { bottom: 2.85rem; }
+    &__hero-footer { bottom: .65rem; width: var(--frame-width); }
+    &__hero-footer-meta { gap: 1rem; padding-top: .5rem; font-size: .58rem; }
+    &__hero-footer-meta span:last-child { text-align: right; }
     &__intro { padding-top: 4.5rem; padding-bottom: 4.8rem; }
     &__intro > .eyebrow { margin-bottom: 1.7rem; }
     &__intro-grid { grid-template-columns: 1fr; gap: 1.6rem; }

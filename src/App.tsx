@@ -1,11 +1,12 @@
 import { useEffect, useState, type MouseEventHandler } from 'react'
 import { SiteFooter } from './components/SiteFooter/SiteFooter'
 import { SiteHeader } from './components/SiteHeader/SiteHeader'
-import { AboutPage } from './pages/About/AboutPage'
 import { ContactPage } from './pages/Contact/ContactPage'
 import { HomePage } from './pages/Home/HomePage'
-import { WhyMushinPage } from './pages/WhyMushin/WhyMushinPage'
-import { getCurrentPagePath, isPagePath, PAGE_LINKS, type PagePath } from './types/navigation'
+import { QueTrabajamosPage } from './pages/QueTrabajamos/QueTrabajamosPage'
+import { SobreMiPage } from './pages/SobreMi/SobreMiPage'
+import { SobreNosotrosPage } from './pages/SobreNosotros/SobreNosotrosPage'
+import { getCurrentPagePath, isPagePath, normalizePagePath, PAGE_LINKS, type PagePath } from './types/navigation'
 
 export default function App() {
   const [pathname, setPathname] = useState<PagePath>(getCurrentPagePath)
@@ -32,7 +33,7 @@ export default function App() {
     event.preventDefault()
     if (nextPath !== pathname) {
       window.history.pushState({}, '', `/#${nextPath}`)
-      setPathname(nextPath)
+      setPathname(normalizePagePath(nextPath))
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }
@@ -46,10 +47,12 @@ export default function App() {
 
   const currentPage = (() => {
     switch (pathname) {
-      case '/quienes-somos':
-        return <AboutPage onNavigate={handleNavigation} />
-      case '/por-que-mushin':
-        return <WhyMushinPage onNavigate={handleNavigation} />
+      case '/sobre-nosotros':
+        return <SobreNosotrosPage onNavigate={handleNavigation} />
+      case '/que-trabajamos':
+        return <QueTrabajamosPage onNavigate={handleNavigation} />
+      case '/sobre-mi':
+        return <SobreMiPage onNavigate={handleNavigation} />
       case '/contacto':
         return <ContactPage onNavigate={handleNavigation} />
       case '/':

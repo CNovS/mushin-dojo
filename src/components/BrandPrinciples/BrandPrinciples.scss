@@ -24,6 +24,10 @@
     &__heading { display: block; margin-bottom: 1.8rem; }
     &__heading .eyebrow { margin-bottom: 1rem; }
     &__heading h2 { font-size: clamp(2.3rem, 9vw, 3.5rem); }
-    &__grid { grid-template-columns: 1fr; gap: .8rem; }
+    &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
   }
+}
+
+@media (max-width: 480px) {
+  .brand-principles__grid { grid-template-columns: 1fr; gap: .75rem; }
 }

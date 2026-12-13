@@ -1,4 +1,4 @@
-import { useState, type MouseEventHandler } from 'react'
+import { useRef, useState, type MouseEventHandler, type TouchEvent } from 'react'
 import { BrandPrinciples } from '../../components/BrandPrinciples/BrandPrinciples'
 import { Eyebrow } from '../../components/Eyebrow/Eyebrow'
 import { TextLink } from '../../components/TextLink/TextLink'
@@ -12,6 +12,7 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [activeSlide, setActiveSlide] = useState(0)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
   const slides = [
     { title: 'Recupera tu centro', subtitle: 'Un espacio para volver a lo esencial.', image: logoSymbol, alt: 'Esfera de Mushin Dojo' },
     { title: 'Encuentra tu foco', subtitle: 'Presencia y calma en medio del movimiento.', image: ciclistaImg, alt: 'Ciclista en movimiento durante su entrenamiento' },
@@ -21,10 +22,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
     setActiveSlide((current) => (current + direction + slides.length) % slides.length)
   }
 
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0]
+    touchStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+
+    const touch = event.changedTouches[0]
+    const deltaX = touch.clientX - start.x
+    const deltaY = touch.clientY - start.y
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return
+
+    changeSlide(deltaX < 0 ? 1 : -1)
+  }
+
   return (
     <main className="home-page">
       <section className="home-page__hero">
-        <div className="home-page__carousel" aria-roledescription="carrusel" aria-label="Mushin Dojo">
+        <div className="home-page__carousel" aria-roledescription="carrusel" aria-label="Mushin Dojo" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           <div className="home-page__slide" aria-live="polite" aria-atomic="true">
             <img className="home-page__slide-image" src={slides[activeSlide].image} alt={slides[activeSlide].alt} />
             <div className="home-page__slide-copy">
@@ -43,7 +62,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
         <footer className="home-page__hero-footer">
           <div className="home-page__hero-footer-line" />
-          <div className="home-page__hero-footer-meta"><span>textoRandom1</span><span>textoRandom2</span></div>
+          <div className="home-page__hero-footer-meta"><span>Rendimiento consciente</span><span>Recupera tu centro</span></div>
         </footer>
       </section>
 

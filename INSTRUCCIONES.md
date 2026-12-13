@@ -24,6 +24,7 @@ Mushin Dojo busca ser un lugar al que volver cuando todo se acelera: ayudar a de
 
 ### Tipografía
 - La familia de marca es **Overused Grotesk** y es la única tipografía prevista para todos los soportes.
+- Overused Grotesk está instalada como dependencia local `@fontsource/overused-grotesk`; se cargan los pesos 400, 500, 600 y 700. Copia de licencia OFL: `public/assets/fuentes/OFL-Overused-Grotesk.txt`.
 - Usar sus distintos pesos para crear jerarquía, sin introducir otras familias tipográficas.
 - Jerarquía orientativa del manual: titulares en Semibold (Bold puede usarse para una palabra o número); titulares secundarios y CTA en Medium; texto corrido en Regular.
 - El manual indica que es gratuita para uso comercial bajo licencia SIL Open Font License (según el manual, vigente a 8 de febrero de 2026). Incorporar los archivos de fuente y su licencia cuando estén disponibles.
@@ -61,9 +62,10 @@ Usar las combinaciones de marca con contraste suficiente para mantener legibilid
 ## Secciones o páginas
 La primera versión incluye cuatro páginas:
 - Inicio — introducción a Mushin Dojo.
-- Quiénes somos — presentación del dojo y su enfoque.
-- Por qué Mushin — filosofía y propuesta.
-- Contacto — espacio para añadir email, ubicación y otros datos reales.
+- Sobre nosotros — presentación de la marca, enfoque de la marca, volver al centro, el por qué de su referencia japonesa y explicación de su filosofía.
+- Qué trabajamos — Qué podemos trabajar con nuestros clientes, recuperar su rendimiento, que se muestre qué cosas trabajamos.
+- Sobre mí - Presentacion muy breve sobre Sr. X, 3-4 pinceladas, la marca e sla protagonista, Sr X es parte de ella
+- Contacto — contacto directo + formulario.
 
 Los textos de los apartados informativos son provisionales (Lorem ipsum). Sustituirlos por contenido aprobado antes de publicar. Los campos entre corchetes de Contacto también están pendientes de datos reales.
 

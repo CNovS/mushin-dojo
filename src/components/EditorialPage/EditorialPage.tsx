@@ -1,4 +1,4 @@
-import type { MouseEventHandler } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 import { Eyebrow } from '../Eyebrow/Eyebrow'
 import { TextLink } from '../TextLink/TextLink'
 import img1 from '../../../public/assets/imagenes/jason-briscoe-HN_4K2diUWs-unsplash.jpg'
@@ -21,11 +21,12 @@ interface EditorialPageProps {
   content: EditorialPageContent
   onNavigate: MouseEventHandler<HTMLAnchorElement>
   className: string
+  children?: ReactNode
 }
 
 const editorialImages = { img1, img2 } as const
 
-export function EditorialPage({ content, onNavigate, className }: EditorialPageProps) {
+export function EditorialPage({ content, onNavigate, className, children }: EditorialPageProps) {
   return (
     <main className={`editorial-page ${className}`}>
       <section className="editorial-page__heading page-wrap">
@@ -46,6 +47,7 @@ export function EditorialPage({ content, onNavigate, className }: EditorialPageP
         />
         <figcaption>{content.imageNote}</figcaption>
       </figure>
+      {children}
       <section className="editorial-page__story page-wrap">
         <div className="editorial-page__label"><span>01</span><span>Una pausa</span></div>
         <div className="editorial-page__copy">

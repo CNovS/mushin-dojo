@@ -1,29 +1,29 @@
 import type { EditorialPageContent } from '../components/EditorialPage/EditorialPage'
 
 export const aboutPageContent: EditorialPageContent = {
-  eyebrow: 'El dojo',
-  title: 'Un espacio para volver a ti.',
-  intro: 'Cada proceso empieza en un lugar distinto. Aquí, el camino se construye con calma, atención y propósito.',
+  eyebrow: 'Sobre nosotros',
+  title: 'Cuando todo se acelera, vuelve a tu centro.',
+  intro: 'Mushin Dojo es un espacio para que deportistas recuperen perspectiva y reconecten con lo esencial de su proceso.',
   image: 'img2',
-  imageAlt: 'Espacio sereno de inspiración japonesa',
-  imageNote: 'Un momento de calma antes de volver al movimiento.',
-  storyHeading: 'Una mirada propia',
+  imageAlt: 'Espacio tranquilo de inspiración japonesa',
+  imageNote: 'Un espacio para parar y recuperar perspectiva.',
+  storyHeading: 'Una referencia para volver al centro',
   paragraphs: [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod, libero sit amet luctus feugiat, justo sapien facilisis lorem, vitae consequat erat neque vitae quam. Vivamus at nibh sed erat posuere semper.',
-    'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nulla facilisi. Integer sit amet velit ut lacus pharetra consequat. Donec vitae dolor sed lectus interdum sodales.',
+    'En las artes marciales japonesas, el hara representa el centro del cuerpo y, simbólicamente, también de la mente. Mushin Dojo toma esa referencia como una invitación a encontrar foco y equilibrio cuando el entorno se vuelve exigente.',
+    'La filosofía del dojo acompaña a cada deportista desde la escucha y el criterio. El objetivo es construir una base sólida para que el rendimiento no dependa únicamente del momento, respetando el ritmo y las necesidades de cada persona.',
   ],
 }
 
-export const whyMushinPageContent: EditorialPageContent = {
-  eyebrow: 'La filosofía',
-  title: 'El equilibrio también se entrena.',
-  intro: 'Mushin es encontrar claridad en medio del movimiento. Un enfoque para cuidar el proceso, además del resultado.',
+export const workAreasPageContent: EditorialPageContent = {
+  eyebrow: 'Qué trabajamos',
+  title: 'Recuperar rendimiento empieza por mirar el proceso.',
+  intro: 'Un acompañamiento que parte de cada persona y de aquello que necesita para avanzar con más claridad.',
   image: 'img1',
-  imageAlt: 'Deportista entrenando en la playa al atardecer',
-  imageNote: 'Presencia, constancia y espacio para respirar.',
-  storyHeading: 'Entrenar desde el centro',
+  imageAlt: 'Deportista en movimiento durante su entrenamiento',
+  imageNote: 'El rendimiento también se construye entre los momentos de acción.',
+  storyHeading: 'Un trabajo adaptado a cada proceso',
   paragraphs: [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur non semper ipsum. Sed id ipsum nec sapien tincidunt luctus. Suspendisse potenti. Duis vitae nulla in risus faucibus sollicitudin.',
-    'Morbi feugiat, tortor sit amet lacinia varius, lectus nibh egestas nibh, a commodo magna enim ut justo. Aliquam erat volutpat. Nam a nisl non lectus bibendum eleifend.',
+    'El punto de partida no es igual para todo el mundo. Por eso, el trabajo se define escuchando, entendiendo el momento de cada deportista y poniendo atención en lo que puede ayudarle a recuperar su rendimiento.',
+    'Foco, equilibrio, confianza y continuidad son algunos de los ámbitos que pueden formar parte del proceso. El contenido concreto de cada acompañamiento se definirá junto a la persona, sin fórmulas universales ni promesas rápidas.',
   ],
 }

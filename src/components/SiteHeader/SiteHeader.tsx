@@ -11,6 +11,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ pathname, onNavigate }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const desktopLinks = PAGE_LINKS
+  const mobileLinks = PAGE_LINKS
 
   useEffect(() => setMenuOpen(false), [pathname])
 
@@ -30,18 +32,32 @@ export function SiteHeader({ pathname, onNavigate }: SiteHeaderProps) {
         <span className={`site-header__menu-icon${menuOpen ? ' is-open' : ''}`} aria-hidden="true"><i /><i /></span>
       </button>
       <nav id="main-navigation" className={`site-header__navigation${menuOpen ? ' is-open' : ''}`} aria-label="Navegación principal">
-        {PAGE_LINKS.map((page) => (
-          <a
-            key={page.path}
-            className={`${pathname === page.path ? 'is-active' : ''}${page.path === '/contacto' ? ' nav-contact' : ''}`}
-            href={`#${page.path}`}
-            onClick={onNavigate}
-            aria-current={pathname === page.path ? 'page' : undefined}
-          >
-            {page.label}
-            {page.path === '/contacto' && <span className="site-header__arrow" aria-hidden="true">↗</span>}
-          </a>
-        ))}
+        <div className="site-header__desktop-links">
+          {desktopLinks.map((page) => (
+            <a
+              key={page.path}
+              className={`${pathname === page.path ? 'is-active' : ''}${page.path === '/contacto' ? ' site-header__contact' : ''}`}
+              href={`#${page.path}`}
+              onClick={onNavigate}
+              aria-current={pathname === page.path ? 'page' : undefined}
+            >
+              {page.label}
+            </a>
+          ))}
+        </div>
+        <div className="site-header__mobile-links">
+          {mobileLinks.map((page) => (
+            <a
+              key={page.path}
+              className={pathname === page.path ? 'is-active' : ''}
+              href={`#${page.path}`}
+              onClick={onNavigate}
+              aria-current={pathname === page.path ? 'page' : undefined}
+            >
+              {page.label}
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
   )

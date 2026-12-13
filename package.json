@@ -8,7 +8,6 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "install": "pnpm install --node-linker=hoisted --package-import-method=copy",
     "predeploy": "pnpm build",
     "deploy": "gh-pages -d dist",
     "comment": "tras push para actualizar github pages",
